@@ -15,7 +15,10 @@ fn bundled_resources_share_the_same_immutable_source() -> std::io::Result<()> {
 
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("missing");
-    assert_bundled_resource_shares_the_same_immutable_source(&path, super::bundled_script())
+    assert_bundled_resource_shares_the_same_immutable_source(
+        &path,
+        super::MathJaxRendererOps::bundled_script(),
+    )
 }
 
 #[test]
@@ -132,13 +135,19 @@ fn render_mathjax_with_runtime_path_returns_runtime_svg() {
     assert!(matches!(rendered, Ok(value) if value == "<svg/>"));
 }
 
-#[test]
-fn loaded_mathjax_bundle_rejects_blank_input_and_renders_real_math() -> Result<(), String> {
-    use crate::markdown::mathjax_renderer::bundled_script;
+fn loaded_bundle() -> Result<crate::markdown::runtime_resource_loader::LoadedResource, String> {
     use crate::markdown::runtime_resource_loader::RuntimeResourceLoader;
 
-    let resource = RuntimeResourceLoader::load(Path::new("unused.js"), Some(bundled_script()))
-        .map_err(|error| error.to_string())?;
+    RuntimeResourceLoader::load(
+        Path::new("unused.js"),
+        Some(MathJaxRendererOps::bundled_script()),
+    )
+    .map_err(|error| error.to_string())
+}
+
+#[test]
+fn loaded_mathjax_bundle_rejects_blank_input_and_renders_real_math() -> Result<(), String> {
+    let resource = loaded_bundle()?;
     let preset = DiagramColorPreset::current();
     let mut block = DiagramBlock {
         kind: DiagramKind::MathJax,

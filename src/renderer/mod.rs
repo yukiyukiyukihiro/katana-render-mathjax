@@ -1,5 +1,7 @@
 mod api;
 mod backends;
+#[cfg(test)]
+mod metadata;
 mod runtime;
 mod runtime_path;
 

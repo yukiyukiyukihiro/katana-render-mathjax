@@ -94,7 +94,7 @@ impl MathJaxRenderer {
         runtime_resource_loader::load(
             &self.runtime_path,
             self.bundled
-                .then_some(crate::markdown::mathjax_renderer::bundled_script()),
+                .then_some(crate::markdown::mathjax_renderer::MathJaxRendererOps::bundled_script()),
         )
         .map_err(|error| self.resource_error(error))
     }
