@@ -16,6 +16,7 @@ export const mathjaxRustFactsHostProfile = {
     "crates/katana-mathjax-rust-facts/Cargo.toml",
     "crates/katana-mathjax-rust-facts/owner-inputs.json",
     "scripts/mathjax/owner-profile.ts",
+    "scripts/mathjax/rust-facts-owner-sources.ts",
   ],
   pythonSourceDirectories: ["scripts/mathjax"],
 } as const;
