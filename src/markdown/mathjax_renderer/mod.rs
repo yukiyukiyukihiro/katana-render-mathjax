@@ -11,16 +11,16 @@ use katana_render_support::color_preset::DiagramColorPreset;
 use std::path::{Path, PathBuf};
 pub use types::MathJaxRendererOps;
 
-pub(crate) fn bundled_script() -> BundledScript {
-    || Ok(MathJaxRuntimeScripts::runtime_source())
-}
-
 pub use crate::markdown::runtime_assets::{
     MATHJAX_DOWNLOAD_URL as MATHJAX_RUNTIME_DOWNLOAD_URL,
     MATHJAX_JS_CHECKSUM as MATHJAX_RUNTIME_CHECKSUM, MATHJAX_JS_VERSION as MATHJAX_RUNTIME_VERSION,
 };
 
 impl MathJaxRendererOps {
+    pub(crate) fn bundled_script() -> BundledScript {
+        || Ok(MathJaxRuntimeScripts::runtime_source())
+    }
+
     pub fn default_install_path() -> Option<PathBuf> {
         Some(
             std::env::temp_dir()

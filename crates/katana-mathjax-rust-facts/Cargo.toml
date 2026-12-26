@@ -10,9 +10,9 @@ name = "mathjax_consumer_facts"
 path = "src/main.rs"
 
 [dependencies]
-katana-render-rust-facts = { git = "https://github.com/HiroyukiFuruno/katana-render-validation.git", rev = "1536cae28c7b70a51ee46bbd3afa18ba1354cb58" }
+katana-render-rust-facts = { git = "https://github.com/yukiyukiyukihiro/katana-render-validation.git", rev = "ff269cebfd7927323f8885eed6f32489487994c0" }
 object.workspace = true
 syn.workspace = true
 
 [dev-dependencies]
-katana-render-mermaid = { git = "https://github.com/HiroyukiFuruno/katana-render-mermaid.git", rev = "272f103193a8e47e65549ce820ff2000f762d071" }
+katana-render-mermaid = "0.4.26"

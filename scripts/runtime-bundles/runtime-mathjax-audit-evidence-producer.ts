@@ -30,8 +30,12 @@ export async function acquireMathJaxAuditEvidence(root: string) {
     root,
     directory,
     (name, code) => {
-      ownedInvocation = runUnusedContextDiagnostics(root, directory, config, name, code);
-      return ownedInvocation;
+      const result = runUnusedContextDiagnostics(root, directory, config, name, code);
+      if (result.exit === null) {
+        throw new Error("MathJax owned diagnostic process did not exit");
+      }
+      ownedInvocation = result;
+      return result;
     },
     (inspection) =>
       fs.writeFileSync(path.join(directory, "inspection.json"), JSON.stringify(inspection), {
