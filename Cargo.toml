@@ -1,11 +1,11 @@
 [package]
 name = "katana-render-mathjax"
-version = "0.4.28"
+version = "0.4.29"
 edition = "2024"
 rust-version = "1.96.0"
 license = "MIT"
 description = "KatanA MathJax rendering engine."
-repository = "https://github.com/HiroyukiFuruno/katana-render-mathjax"
+repository = "https://github.com/yukiyukiyukihiro/katana-render-mathjax"
 publish = ["crates-io"]
 
 [workspace]
@@ -43,14 +43,14 @@ name = "mathjax_renderer"
 path = "tests/mathjax_renderer.rs"
 
 [dependencies]
-katana-diagram-bridge = { version = "0.1.25" }
-katana-render-contract = { version = "=0.1.0" }
-katana-render-support = { version = "=0.1.0" }
-katana-js-runtime = { version = "0.1.2" }
+katana-diagram-bridge = { version = "0.1.26" }
+katana-render-contract = { version = "=0.1.1" }
+katana-render-support = { version = "=0.1.1" }
+katana-js-runtime = { version = "0.1.3" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 
 [dev-dependencies]
-katana-render-support = { version = "=0.1.0", features = ["test-support"] }
+katana-render-support = { version = "=0.1.1", features = ["test-support"] }
 tempfile = "=3.27.0"

@@ -11,11 +11,11 @@ type MaterializeLifecycle = (MaterializeResult, MaterializeResult, MaterializeRe
 
 #[test]
 fn bundled_resources_share_the_same_immutable_source() -> std::io::Result<()> {
-    use katana_render_support::runtime_resource_loader::test_support::assert_bundled_resource_shares_the_same_immutable_source;
+    use katana_render_support::runtime_resource_loader::test_support::BundledResourceCheck;
 
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("missing");
-    assert_bundled_resource_shares_the_same_immutable_source(
+    BundledResourceCheck::assert_bundled_resource_shares_the_same_immutable_source(
         &path,
         super::MathJaxRendererOps::bundled_script(),
     )
